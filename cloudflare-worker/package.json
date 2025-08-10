@@ -1,0 +1,22 @@
+{
+  "name": "deepseek-graphql-worker",
+  "version": "1.0.0",
+  "description": "Cloudflare Worker with DeepSeek API and GraphQL",
+  "main": "src/index.ts",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "build": "wrangler build",
+    "preview": "wrangler preview"
+  },
+  "dependencies": {
+    "graphql": "^16.8.1",
+    "graphql-yoga": "^5.1.1"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20240129.0",
+    "@types/node": "^20.11.5",
+    "typescript": "^5.3.3",
+    "wrangler": "^3.24.0"
+  }
+}

@@ -1,0 +1,17 @@
+name = "deepseek-graphql-worker"
+main = "src/index.ts"
+compatibility_date = "2024-01-15"
+node_compat = true
+
+[dev]
+port = 8787
+
+[env.production]
+vars = { ENVIRONMENT = "production" }
+
+[[env.production.kv_namespaces]]
+binding = "CHAT_CACHE"
+id = "your-kv-namespace-id"
+
+[vars]
+ENVIRONMENT = "development"
