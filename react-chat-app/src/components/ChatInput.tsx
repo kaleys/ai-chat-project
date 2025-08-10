@@ -1,5 +1,5 @@
 import React, { useState, KeyboardEvent } from 'react'
-import { Box, TextField, IconButton, Paper, Button } from '@mui/material'
+import { Box, TextField, Paper, Button } from '@mui/material'
 import { Send } from '@mui/icons-material'
 
 interface ChatInputProps {

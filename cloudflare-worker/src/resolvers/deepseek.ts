@@ -55,26 +55,6 @@ class DeepSeekAPI {
 }
 
 export const deepSeekResolver = {
-  chat: async (_: any, { message }: { message: string }, { env }: { env: Env }) => {
-    try {
-      const deepseek = new DeepSeekAPI(env.DEEPSEEK_API_KEY)
-      const response = await deepseek.chat(message)
-      
-      return {
-        message: response.choices[0]?.message?.content || 'No response',
-        timestamp: new Date().toISOString(),
-        model: response.model
-      }
-    } catch (error) {
-      console.error('DeepSeek API error:', error)
-      return {
-        message: 'Sorry, I encountered an error processing your request.',
-        timestamp: new Date().toISOString(),
-        model: 'error'
-      }
-    }
-  },
-
   sendMessage: async (
     _: any,
     { input }: { input: { message: string; conversationId?: string; model?: string } },

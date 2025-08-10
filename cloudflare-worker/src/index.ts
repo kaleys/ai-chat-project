@@ -3,7 +3,7 @@ import { deepSeekResolver } from './resolvers/deepseek'
 
 const typeDefs = `
   type Query {
-    chat(message: String!): ChatResponse!
+    _empty: String
   }
 
   type Mutation {
@@ -25,7 +25,7 @@ const typeDefs = `
 
 const resolvers = {
   Query: {
-    chat: deepSeekResolver.chat,
+    _empty: () => null,
   },
   Mutation: {
     sendMessage: deepSeekResolver.sendMessage,

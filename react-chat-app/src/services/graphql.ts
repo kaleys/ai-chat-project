@@ -19,16 +19,6 @@ const SEND_MESSAGE_MUTATION = `
   }
 `
 
-const CHAT_QUERY = `
-  query Chat($message: String!) {
-    chat(message: $message) {
-      message
-      timestamp
-      model
-    }
-  }
-`
-
 export class ChatService {
   static async sendMessage(input: SendMessageInput): Promise<ChatResponse> {
     try {
@@ -40,19 +30,6 @@ export class ChatService {
     } catch (error) {
       console.error('Error sending message:', error)
       throw new Error('Failed to send message')
-    }
-  }
-
-  static async chat(message: string): Promise<ChatResponse> {
-    try {
-      const response = await client.request<{ chat: ChatResponse }>(
-        CHAT_QUERY,
-        { message }
-      )
-      return response.chat
-    } catch (error) {
-      console.error('Error in chat:', error)
-      throw new Error('Failed to get chat response')
     }
   }
 }
